@@ -166,7 +166,13 @@ export const DailyParticipants: React.FC<React.PropsWithChildren<unknown>> = ({
       set(localIdState, '');
       set(activeIdState, null);
       const ids = get(participantIdsState);
-      ids.forEach((id) => participantState.remove(id));
+      ids.forEach((id) => {
+        participantState.remove(id);
+        get(participantPropertyPathsState(id)).forEach((property) => {
+          participantPropertyState.remove(getPropertyParam(id, property));
+        });
+        participantPropertyPathsState.remove(id);
+      });
       set(participantIdsState, []);
       const waitingIds = get(waitingParticipantsState);
       waitingIds.forEach((id) => waitingParticipantState.remove(id));
